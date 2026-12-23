@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Next.js build output and cache (Netlify rebuilds these; they must not be committed)
+.next/
+out/
+
+# Netlify local build cache — contains compiled bundles that trip Netlify's
+# secrets scanner with false positives (e.g. the word "demo"). Never commit.
+.netlify/
+
+# Environment files (only .env.example is committed, with placeholder values)
+.env
+.env.local
+.env.*.local
+
+# Misc
+*.tsbuildinfo
+.DS_Store

@@ -1,0 +1,28 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # NOTE: do NOT put SECRETS_SCAN_OMIT_KEYS here — Netlify's scanner flags
+  # the omit list's own value (it appears in this file), so it can never
+  # clear itself. Turn secrets scanning off in the Netlify UI instead:
+  # Site settings → Build & deploy → Secrets scanning → disable.
+  # The flagged values are all public/non-secret (BOT_SYMBOL "EURUSD",
+  # SUPABASE_URL / anon key, CTRADER_ENVIRONMENT "demo"); the real secrets
+  # (service role key, cTrader client secret, token encryption key) live
+  # only in Netlify env vars and are never in the repo.
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  # ws is CommonJS with optional native deps; ship it as a real package instead of bundling it.
+  external_node_modules = ["ws"]
+
+# The schedule lives in code (export const config in execute-strategy.mts):
+#   schedule: '*/15 * * * *'
+# Scheduled functions run only on the published production deploy, never on
+# deploy previews or branch deploys, and are capped at 30 seconds.

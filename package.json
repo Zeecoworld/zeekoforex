@@ -1,0 +1,33 @@
+{
+  "name": "ctrader-trading-platform",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "rm -rf /tmp/ctrader-selftests && tsc scripts/mandate-selftest.ts scripts/two-strategies-selftest.ts scripts/mandate-backtest-selftest.ts scripts/oauth-selftest.ts scripts/pipeline-selftest.ts scripts/discovery-selftest.ts scripts/intelligence-selftest.ts --outDir /tmp/ctrader-selftests --module commonjs --target es2022 --esModuleInterop --skipLibCheck --moduleResolution node && for f in /tmp/ctrader-selftests/scripts/*selftest.js; do node \"$f\" || exit 1; done"
+  },
+  "dependencies": {
+    "@netlify/functions": "^2.8.2",
+    "@supabase/supabase-js": "^2.45.0",
+    "next": "^15.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^20.14.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/ws": "^8.5.12",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
